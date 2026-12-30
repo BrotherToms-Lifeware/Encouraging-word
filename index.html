@@ -58,7 +58,8 @@ footer{text-align:center;color:var(--muted);margin-top:28px;font-size:.95rem}
 </div>
 </section>
 
-<section style="margin-top:22px">
+<div class="row"><button id="browseBtn">Browse all 90 days</button></div>
+<section id="browseSection" class="hidden" style="margin-top:22px">
 <input type="search" id="search" placeholder="Browse or search the 90 days…" aria-label="Search devotionals">
 <div id="browse"></div>
 </section>
@@ -81,8 +82,8 @@ footer{text-align:center;color:var(--muted);margin-top:28px;font-size:.95rem}
 "use strict";
 const DATA = { en: window.ENCOURAGING_WORD_ENTRIES || [], es: window.ENCOURAGING_WORD_ENTRIES_ES || [] };
 const UI = {
- en:{title:"Encouraging Word",tag:"Brother Tom's Lifeware · free",langBtn:"Español",day:"Day",reveal:"Read today's thought",listen:"🔊 Read aloud",stop:"⏹ Stop",save:"♡ Save",saved:"♥ Saved",share:"Share",copied:"Copied",prev:"← Yesterday",today:"Today",next:"Tomorrow →",search:"Browse or search the 90 days…",evening:"Evening Calm",morning:"Morning Light",font:"Bigger text",ios:"iPhone/iPad: tap Share → Add to Home Screen once, so Safari doesn't erase your saved favorites.",sign:"I am Brother Tom. Look up.",shareTitle:"Encouraging Word",shareBy:"— Brother Tom, Encouraging Word",verseWord:"verse",amen:"ah-men.",speechLang:"en-US"},
- es:{title:"Palabra de Ánimo",tag:"Brother Tom's Lifeware · gratis",langBtn:"English",day:"Día",reveal:"Lee el pensamiento de hoy",listen:"🔊 Escuchar",stop:"⏹ Detener",save:"♡ Guardar",saved:"♥ Guardado",share:"Compartir",copied:"Copiado",prev:"← Ayer",today:"Hoy",next:"Mañana →",search:"Busca o explora los 90 días…",evening:"Calma de la tarde",morning:"Luz de la mañana",font:"Texto más grande",ios:"iPhone/iPad: toca Compartir → Añadir a pantalla de inicio una vez, para que Safari no borre tus favoritos guardados.",sign:"Soy Brother Tom. Mira hacia arriba.",shareTitle:"Palabra de Ánimo",shareBy:"— Brother Tom, Palabra de Ánimo",verseWord:"versículo",amen:"amén.",speechLang:"es-ES"}
+ en:{title:"Encouraging Word",tag:"Brother Tom's Lifeware · free",langBtn:"Español",day:"Day",reveal:"Read today's thought",listen:"🔊 Read aloud",stop:"⏹ Stop",save:"♡ Save",saved:"♥ Saved",share:"Share",copied:"Copied",prev:"← Yesterday",today:"Today",next:"Tomorrow →",browse:"Browse all 90 days",hideBrowse:"Hide the list",search:"Browse or search the 90 days…",evening:"Evening Calm",morning:"Morning Light",font:"Bigger text",ios:"iPhone/iPad: tap Share → Add to Home Screen once, so Safari doesn't erase your saved favorites.",sign:"I am Brother Tom. Look up.",shareTitle:"Encouraging Word",shareBy:"— Brother Tom, Encouraging Word",verseWord:"verse",amen:"ah-men.",speechLang:"en-US"},
+ es:{title:"Palabra de Ánimo",tag:"Brother Tom's Lifeware · gratis",langBtn:"English",day:"Día",reveal:"Lee el pensamiento de hoy",listen:"🔊 Escuchar",stop:"⏹ Detener",save:"♡ Guardar",saved:"♥ Guardado",share:"Compartir",copied:"Copiado",prev:"← Ayer",today:"Hoy",next:"Mañana →",browse:"Explorar los 90 días",hideBrowse:"Ocultar la lista",search:"Busca o explora los 90 días…",evening:"Calma de la tarde",morning:"Luz de la mañana",font:"Texto más grande",ios:"iPhone/iPad: toca Compartir → Añadir a pantalla de inicio una vez, para que Safari no borre tus favoritos guardados.",sign:"Soy Brother Tom. Mira hacia arriba.",shareTitle:"Palabra de Ánimo",shareBy:"— Brother Tom, Palabra de Ánimo",verseWord:"versículo",amen:"amén.",speechLang:"es-ES"}
 };
 const store = {
   get(k,d){ try{ const v=localStorage.getItem("ew-"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
@@ -131,6 +132,7 @@ function applyLabels(){
   $("todayBtn").textContent = t().today;
   $("nextBtn").textContent = t().next;
   $("search").placeholder = t().search;
+  $("browseBtn").textContent = $("browseSection").classList.contains("hidden") ? t().browse : t().hideBrowse;
   $("modeBtn").textContent = document.body.classList.contains("evening") ? t().morning : t().evening;
   $("fontBtn").textContent = t().font;
   $("iosNote").textContent = t().ios;
@@ -179,6 +181,7 @@ function renderBrowse(q){
     el.onclick = () => { idx = +el.dataset.day - 1; render(); window.scrollTo({top:0,behavior:"smooth"}); });
 }
 $("search").oninput = e => renderBrowse(e.target.value);
+$("browseBtn").onclick = () => { $("browseSection").classList.toggle("hidden"); applyLabels(); };
 renderBrowse("");
 
 // Read aloud
