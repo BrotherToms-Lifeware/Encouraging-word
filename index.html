@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encouraging Word — Brother Tom's Lifeware</title>
+<meta name="description" content="A free daily verse, short devotional thought, and prayer. Brother Tom's Lifeware.">
+<style>
+:root{--bg:#fdf6e9;--card:#fffdf7;--text:#2b2118;--muted:#7a6a58;--accent:#1d5c3a;--accent2:#b8860b;--border:#e6d9c3}
+body.evening{--bg:#14231b;--card:#1c2f24;--text:#f2ead8;--muted:#b8a888;--accent:#7fc79a;--accent2:#e0b84f;--border:#2e4636}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;margin:12px 0 20px}h1{margin:0;font-size:2rem;color:var(--accent)}
+.tag{color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.dayline{color:var(--muted);text-align:center;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+.verse{font-size:1.45rem;text-align:center;margin:16px 0 8px}
+.ref{text-align:center;color:var(--accent2);font-weight:bold;font-size:1.1rem}
+.thought,.prayer{font-size:1.12rem;margin-top:18px}.prayer{font-style:italic}
+.hidden{display:none}
+button{font:inherit;font-size:1.05rem;padding:14px 18px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;min-height:52px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);width:100%;font-size:1.2rem;margin-top:20px}
+body.evening button.primary{color:#10231a}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row button{flex:1}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.nav button{flex:1}
+input[type=search]{width:100%;font:inherit;font-size:1.05rem;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.browse-item{padding:12px 4px;border-bottom:1px solid var(--border);cursor:pointer}
+.browse-item b{color:var(--accent)}
+footer{text-align:center;color:var(--muted);margin-top:28px;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>🕊 Encouraging Word</h1>
+<div class="tag" id="tagLine">Brother Tom's Lifeware · free</div>
+<div class="row" style="max-width:320px;margin:12px auto 0"><button id="langBtn">Español</button></div>
+</header>
+
+<section class="card" id="todayCard">
+<div class="dayline" id="dayLine"></div>
+<p class="verse" id="verseText"></p>
+<div class="ref" id="verseRef"></div>
+<button class="primary" id="revealBtn">Read today's thought</button>
+<div id="body" class="hidden">
+<p class="thought" id="thoughtText"></p>
+<p class="prayer" id="prayerText"></p>
+</div>
+<div class="row">
+<button id="listenBtn">🔊 Read aloud</button>
+<button id="saveBtn">♡ Save</button>
+<button id="shareBtn">Share</button>
+</div>
+<div class="nav">
+<button id="prevBtn">← Yesterday</button>
+<button id="todayBtn">Today</button>
+<button id="nextBtn">Tomorrow →</button>
+</div>
+</section>
+
+<section style="margin-top:22px">
+<input type="search" id="search" placeholder="Browse or search the 90 days…" aria-label="Search devotionals">
+<div id="browse"></div>
+</section>
+
+<div class="row">
+<button id="modeBtn">Evening Calm</button>
+<button id="fontBtn">Bigger text</button>
+</div>
+
+<footer>
+<p id="iosNote">iPhone/iPad: tap Share → Add to Home Screen once, so Safari doesn't erase your saved favorites.</p>
+<p>© 2026 Thomas Robert Marr, also known as Brother Tom.</p>
+<p><em id="signOff">I am Brother Tom. Look up.</em></p>
+</footer>
+</main>
+
+<script src="data/entries.js"></script>
+<script src="data/entries-es.js"></script>
+<script>
+"use strict";
+const DATA = { en: window.ENCOURAGING_WORD_ENTRIES || [], es: window.ENCOURAGING_WORD_ENTRIES_ES || [] };
+const UI = {
+ en:{title:"Encouraging Word",tag:"Brother Tom's Lifeware · free",langBtn:"Español",day:"Day",reveal:"Read today's thought",listen:"🔊 Read aloud",stop:"⏹ Stop",save:"♡ Save",saved:"♥ Saved",share:"Share",copied:"Copied",prev:"← Yesterday",today:"Today",next:"Tomorrow →",search:"Browse or search the 90 days…",evening:"Evening Calm",morning:"Morning Light",font:"Bigger text",ios:"iPhone/iPad: tap Share → Add to Home Screen once, so Safari doesn't erase your saved favorites.",sign:"I am Brother Tom. Look up.",shareTitle:"Encouraging Word",shareBy:"— Brother Tom, Encouraging Word",verseWord:"verse",amen:"ah-men.",speechLang:"en-US"},
+ es:{title:"Palabra de Ánimo",tag:"Brother Tom's Lifeware · gratis",langBtn:"English",day:"Día",reveal:"Lee el pensamiento de hoy",listen:"🔊 Escuchar",stop:"⏹ Detener",save:"♡ Guardar",saved:"♥ Guardado",share:"Compartir",copied:"Copiado",prev:"← Ayer",today:"Hoy",next:"Mañana →",search:"Busca o explora los 90 días…",evening:"Calma de la tarde",morning:"Luz de la mañana",font:"Texto más grande",ios:"iPhone/iPad: toca Compartir → Añadir a pantalla de inicio una vez, para que Safari no borre tus favoritos guardados.",sign:"Soy Brother Tom. Mira hacia arriba.",shareTitle:"Palabra de Ánimo",shareBy:"— Brother Tom, Palabra de Ánimo",verseWord:"versículo",amen:"amén.",speechLang:"es-ES"}
+};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("ew-"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem("ew-"+k,JSON.stringify(v)); }catch(e){} }
+};
+// Day 1 starts the first day the app is opened.
+let start = store.get("start", null);
+if(!start){ start = new Date().toDateString(); store.set("start", start); }
+const dayIndexToday = () => {
+  const diff = Math.floor((new Date(new Date().toDateString()) - new Date(start)) / 86400000);
+  return Math.min(Math.max(diff,0), ENTRIES.length-1);
+};
+let lang = store.get("lang", (navigator.language||"en").toLowerCase().startsWith("es") ? "es" : "en");
+if(!DATA[lang] || !DATA[lang].length) lang = "en";
+let ENTRIES = DATA[lang];
+const t = () => UI[lang];
+let idx = dayIndexToday();
+let saved = new Set(store.get("saved", []));
+let fontStep = store.get("font", 0);
+const $ = id => document.getElementById(id);
+
+function render(){
+  const e = ENTRIES[idx]; if(!e) return;
+  $("dayLine").textContent = t().day + " " + e.day + " · " + e.theme;
+  $("verseText").textContent = "“" + e.verse_text + "”";
+  $("verseRef").textContent = e.reference + " (" + (e.translation||"KJV") + ")";
+  applyLabels();
+  $("thoughtText").textContent = e.thought;
+  $("prayerText").textContent = e.prayer;
+  $("body").classList.add("hidden");
+  $("revealBtn").classList.remove("hidden");
+  $("saveBtn").textContent = saved.has(e.day) ? t().saved : t().save;
+  document.querySelector("main").style.fontSize = (100 + fontStep*12) + "%";
+  stopSpeech();
+}
+function applyLabels(){
+  document.documentElement.lang = lang;
+  document.title = t().title + " — Brother Tom's Lifeware";
+  document.querySelector("h1").textContent = "🕊 " + t().title;
+  $("tagLine").textContent = t().tag;
+  $("langBtn").textContent = t().langBtn;
+  $("revealBtn").textContent = t().reveal;
+  if(!speaking) $("listenBtn").textContent = t().listen;
+  $("shareBtn").textContent = t().share;
+  $("prevBtn").textContent = t().prev;
+  $("todayBtn").textContent = t().today;
+  $("nextBtn").textContent = t().next;
+  $("search").placeholder = t().search;
+  $("modeBtn").textContent = document.body.classList.contains("evening") ? t().morning : t().evening;
+  $("fontBtn").textContent = t().font;
+  $("iosNote").textContent = t().ios;
+  $("signOff").textContent = t().sign;
+}
+$("langBtn").onclick = () => {
+  lang = lang === "es" ? "en" : "es";
+  ENTRIES = DATA[lang];
+  store.set("lang", lang);
+  renderBrowse($("search").value);
+  render();
+};
+$("revealBtn").onclick = () => { $("body").classList.remove("hidden"); $("revealBtn").classList.add("hidden"); };
+$("prevBtn").onclick = () => { idx = Math.max(0, idx-1); render(); };
+$("nextBtn").onclick = () => { idx = Math.min(ENTRIES.length-1, idx+1); render(); };
+$("todayBtn").onclick = () => { idx = dayIndexToday(); render(); };
+$("saveBtn").onclick = () => {
+  const d = ENTRIES[idx].day;
+  saved.has(d) ? saved.delete(d) : saved.add(d);
+  store.set("saved", [...saved]); render();
+};
+$("shareBtn").onclick = async () => {
+  const e = ENTRIES[idx];
+  const text = "“" + e.verse_text + "” — " + e.reference + "\n\n" + e.thought + "\n\n" + e.prayer + "\n\n" + t().shareBy;
+  if(navigator.share){ try{ await navigator.share({title:t().shareTitle, text}); }catch(err){} }
+  else { try{ await navigator.clipboard.writeText(text); $("shareBtn").textContent=t().copied; setTimeout(()=>$("shareBtn").textContent=t().share,1500);}catch(err){} }
+};
+$("modeBtn").onclick = () => {
+  const evening = document.body.classList.toggle("evening");
+  $("modeBtn").textContent = evening ? t().morning : t().evening;
+  store.set("evening", evening);
+};
+if(store.get("evening", new Date().getHours() >= 18 || new Date().getHours() < 6)){
+  document.body.classList.add("evening");
+}
+$("fontBtn").onclick = () => { fontStep = (fontStep+1) % 3; store.set("font", fontStep); render(); };
+
+// Browse / search
+function renderBrowse(q){
+  q = (q||"").toLowerCase();
+  $("browse").innerHTML = ENTRIES
+    .filter(e => !q || (e.reference+" "+e.theme+" "+e.verse_text+" "+e.thought).toLowerCase().includes(q))
+    .map(e => `<div class="browse-item" data-day="${e.day}"><b>${t().day} ${e.day} · ${e.theme}</b> — ${e.reference}<br><span>${e.verse_text.slice(0,90)}…</span></div>`)
+    .join("");
+  document.querySelectorAll(".browse-item").forEach(el =>
+    el.onclick = () => { idx = +el.dataset.day - 1; render(); window.scrollTo({top:0,behavior:"smooth"}); });
+}
+$("search").oninput = e => renderBrowse(e.target.value);
+renderBrowse("");
+
+// Read aloud
+const RATE = 0.60;
+let speaking = false, session = 0, timer = null, activeUtterance = null;
+function spokenReference(ref){
+  return ref.replace(/^([123])\s/, (m,n)=>["","First ","Second ","Third "][+n])
+            .replace(/(\d+):(\d+)/, "$1, " + t().verseWord + " $2");
+}
+function fixSpoken(text){
+  return text.replace(/\bamen\b/gi, lang==="es" ? "amén" : "ah-men").replace(/\bamén\b/gi, "amén").replace(/(\d+):(\d+)/g, "$1, " + t().verseWord + " $2").replace(/¶/g,"");
+}
+function chunksFor(e){
+  const parts = [];
+  const add = (text, pauseAfter) => {
+    // split into phrases at commas/semicolons, sentences at periods
+    const sentences = fixSpoken(text).match(/[^.!?]+[.!?]+["”']?\s*|[^.!?]+$/g) || [text];
+    sentences.forEach((s, si) => {
+      const phrases = s.split(/(?<=[,;:—])\s+/);
+      phrases.forEach((p, pi) => {
+        if(!p.trim()) return;
+        const lastPhrase = pi === phrases.length-1;
+        const lastSentence = si === sentences.length-1;
+        parts.push({ text:p.trim(), pauseAfter: lastPhrase ? (lastSentence ? pauseAfter : 450) : 200 });
+      });
+    });
+  };
+  add(e.verse_text, 450);
+  parts.push({ text: spokenReference(e.reference) + ".", pauseAfter: 600 });
+  add(e.thought, 1000);            // breath before the prayer
+  const prayer = e.prayer.replace(/\s*(Amen|Amén)\.?\s*$/i, "");
+  add(prayer, 800);                // pause before the amen
+  parts.push({ text: t().amen, pauseAfter: 0 });
+  return parts;
+}
+function stopSpeech(){
+  session++; speaking = false;
+  if(timer) clearTimeout(timer);
+  try{ speechSynthesis.cancel(); }catch(e){}
+  $("listenBtn").textContent = t().listen;
+}
+$("listenBtn").onclick = () => {
+  if(speaking){ stopSpeech(); return; }
+  $("body").classList.remove("hidden"); $("revealBtn").classList.add("hidden");
+  const my = ++session; speaking = true;
+  $("listenBtn").textContent = t().stop;
+  const chunks = chunksFor(ENTRIES[idx]);
+  const warm = new SpeechSynthesisUtterance(".");
+  warm.volume = 0; warm.rate = RATE; warm.lang = t().speechLang;
+  activeUtterance = warm;
+  speechSynthesis.speak(warm);
+  let i = 0;
+  const next = () => {
+    if(my !== session) return;
+    if(i >= chunks.length){ stopSpeech(); return; }
+    const c = chunks[i++];
+    const u = new SpeechSynthesisUtterance(c.text);
+    u.rate = RATE; u.lang = t().speechLang;
+    activeUtterance = u;
+    let advanced = false;
+    const advance = () => { if(advanced || my !== session) return; advanced = true;
+      timer = setTimeout(next, c.pauseAfter); };
+    u.onend = advance; u.onerror = advance;
+    const est = 2500 + c.text.length * 160;
+    setTimeout(() => { if(my === session && !speechSynthesis.speaking && !speechSynthesis.pending) advance(); }, est);
+    setTimeout(advance, est + 6000);
+    speechSynthesis.speak(u);
+  };
+  timer = setTimeout(next, 350);
+};
+document.addEventListener("click", function once(){
+  document.removeEventListener("click", once);
+  try{
+    if(!speechSynthesis.speaking){
+      const w = new SpeechSynthesisUtterance("."); w.volume = 0; w.rate = RATE;
+      speechSynthesis.speak(w);
+    }
+  }catch(e){}
+});
+render();
+</script>
+</body>
+</html>

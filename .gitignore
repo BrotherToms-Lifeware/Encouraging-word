@@ -1,0 +1,13 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local drafts and exports (keep the repo clean)
+*.zip
+drafts/
+exports/
+
+# Node/tooling, if ever added
+node_modules/
